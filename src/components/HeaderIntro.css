@@ -28,8 +28,8 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(74vh, 660px);
-  height: min(74vh, 660px);
+  width: min(74vh, 88vw, 660px);
+  height: min(74vh, 88vw, 660px);
   transform: translate(-50%, -50%);
   border-radius: 50%;
   border: 1.5px solid rgba(96, 165, 250, 0.16);
@@ -216,8 +216,11 @@
 
 @media (max-width: 600px) {
   .header-intro-portrait-wrap {
-    margin-left: -46vw;
     width: 92vw;
     height: 78vh;
+  }
+
+  .header-intro-overlay-text {
+    margin-top: 20vh;
   }
 }

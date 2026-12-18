@@ -21,7 +21,7 @@
   --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-bounce: all 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
-  --section-spacing: 96px;
+  --section-spacing: clamp(56px, 7vw, 96px);
   --section-padding-x: clamp(20px, 4vw, 72px);
   --hero-padding-x: clamp(20px, 4vw, 72px);
 }
@@ -507,7 +507,7 @@ section:not(.hero) {
 }
 
 .hero h1 {
-  font-size: 68px;
+  font-size: clamp(2.35rem, 5.2vw, 4.25rem);
   line-height: 1.08;
   margin-bottom: 14px;
   letter-spacing: -0.03em;
@@ -522,7 +522,7 @@ section:not(.hero) {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  font-size: 30px;
+  font-size: clamp(1.25rem, 2.3vw, 1.875rem);
   color: var(--text-muted);
   font-weight: 500;
 }
@@ -565,7 +565,7 @@ section:not(.hero) {
 }
 
 .hero-description {
-  font-size: 17.5px;
+  font-size: clamp(15px, 1.4vw, 17.5px);
   color: var(--text-muted);
   line-height: 1.7;
   margin-bottom: 28px;
@@ -795,9 +795,15 @@ section:not(.hero) {
   padding-top: 16px;
 }
 
+.about-content > *,
+.exp-split-layout > *,
+.contact-grid > * {
+  min-width: 0;
+}
+
 .about-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   margin-top: 20px;
 }
@@ -1492,6 +1498,7 @@ section:not(.hero) {
 
 .project-meta-bar {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
@@ -1708,6 +1715,8 @@ section:not(.hero) {
 
 .contact-field input,
 .contact-field textarea {
+  width: 100%;
+  min-width: 0;
   background: rgba(2, 4, 9, 0.75);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -1922,10 +1931,31 @@ section:not(.hero) {
   .expertise-bento-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .expertise-bento-card.has-sitting-mascot {
+    margin-top: 120px;
+  }
+
+  .expertise-sitting-mascot {
+    top: -124px;
+    width: 140px;
+  }
+
+  .hero {
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    padding-bottom: 36px;
+  }
+
   .hero-inner {
     justify-content: center;
     text-align: center;
-    padding-top: 110px;
+    padding: 104px var(--hero-padding-x) 16px;
+  }
+
+  .hero h2 {
+    justify-content: center;
   }
 
   .hero-tag,
@@ -1937,8 +1967,14 @@ section:not(.hero) {
     margin-right: auto;
   }
 
-  .hero h1 {
-    font-size: 52px;
+  .hero-corner-badge {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 420px;
+    min-height: 0;
+    margin: 0 var(--hero-padding-x);
   }
 
   .about-content,
@@ -1955,7 +1991,7 @@ section:not(.hero) {
   }
 
   .expertise-bento-card.has-sitting-mascot {
-    margin-top: 96px;
+    margin-top: 106px;
   }
 
   .expertise-sitting-mascot {
@@ -1981,11 +2017,90 @@ section:not(.hero) {
   }
 
   .section-title {
-    font-size: 30px;
+    font-size: clamp(26px, 6vw, 32px);
+    margin-bottom: 36px;
+  }
+
+  .section-subtitle,
+  .contact-subtitle {
+    margin-top: -20px;
+    margin-bottom: 28px;
+    font-size: 15px;
+  }
+
+  .about-image {
+    min-height: clamp(280px, 62vw, 400px);
+  }
+
+  .about-card,
+  .exp-detail-card,
+  .project-card,
+  .contact-form {
+    padding: 24px 20px;
   }
 
   .about-stats,
   .contact-form-row {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0 16px;
+  }
+
+  section:not(.hero) {
+    padding: 52px 16px;
+  }
+
+  .hero-inner {
+    padding: 92px 16px 12px;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-corner-badge {
+    max-width: none;
+    width: calc(100% - 32px);
+    margin: 0 16px;
+  }
+
+  .exp-portrait-stage {
+    height: 220px;
+  }
+
+  .exp-portrait-caption {
+    max-width: 64%;
+    padding: 16px;
+  }
+
+  .exp-detail-title {
+    font-size: 21px;
+  }
+
+  .contact-info-card {
+    padding: 16px;
+  }
+
+  .contact-social-links {
+    flex-direction: column;
+  }
+
+  .contact-social-btn {
+    justify-content: center;
+  }
+
+  .contact-submit {
+    width: 100%;
+    text-align: center;
   }
 }
