@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+.header-intro {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 560px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #020409;
+  background-image:
+    radial-gradient(ellipse 46% 52% at 50% 48%, rgba(37, 99, 235, 0.24) 0%, rgba(96, 165, 250, 0.08) 45%, transparent 75%);
+  color: #f8fafc;
+  user-select: none;
+  transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.header-intro.header-intro-leaving {
+  opacity: 0;
+  transform: translateY(-24px);
+}
+
+/* Signature Electric-Blue Arc Ring */
+.header-intro-arc {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(74vh, 660px);
+  height: min(74vh, 660px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px solid rgba(96, 165, 250, 0.16);
+  box-shadow: 0 0 36px rgba(59, 130, 246, 0.18), inset 0 0 36px rgba(59, 130, 246, 0.1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.header-intro-arc::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-right-color: #e0f2fe;
+  border-top-color: rgba(96, 165, 250, 0.72);
+  filter: drop-shadow(0 0 12px #60a5fa) drop-shadow(0 0 26px #2563eb);
+  animation: introArcSpin 16s linear infinite;
+}
+
+@keyframes introArcSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.header-intro-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 38%, rgba(2, 4, 9, 0.85) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Giant Faint Background Wordmark */
+.header-intro-backdrop-word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.header-intro-backdrop-word span {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(6rem, 21vw, 20rem);
+  letter-spacing: 0.08em;
+  color: rgba(96, 165, 250, 0.045);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Centered Portrait */
+.header-intro-portrait-wrap {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 820px;
+  max-width: 96vw;
+  height: 95vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 2;
+  transition: transform 0.18s ease-out;
+  pointer-events: none;
+}
+
+.header-intro-portrait {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  filter: drop-shadow(0 0 36px rgba(37, 99, 235, 0.35));
+  mask-image: linear-gradient(to bottom, black 74%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 74%, transparent 100%);
+}
+
+/* Bold Centered Overlay Text (matching reference image) */
+.header-intro-overlay-text {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24vh;
+  padding: 0 20px;
+}
+
+.header-intro-headline {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.8rem, 6.8vw, 5.6rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(2, 4, 9, 0.88), 0 1px 3px rgba(2, 4, 9, 0.95);
+}
+
+.header-intro-highlight {
+  font-weight: 800;
+  color: #60a5fa;
+  text-shadow: 0 4px 20px rgba(2, 4, 9, 0.95), 0 1px 4px rgba(2, 4, 9, 1);
+}
+
+.header-intro-role {
+  font-size: clamp(0.72rem, 0.95vw, 0.88rem);
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: #e0f2fe;
+  background: rgba(2, 4, 9, 0.68);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  padding: 6px 16px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+}
+
+/* Minimalist Mouse Scroll Button at Bottom Center */
+.header-intro-mouse-btn {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(24px, 4.5vh, 42px);
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px 14px;
+  color: #93c5fd;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.header-intro-mouse-btn:hover {
+  transform: translateX(-50%) translateY(-3px);
+  color: #e0f2fe;
+}
+
+.header-intro-mouse-icon {
+  width: 24px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(147, 197, 253, 0.75);
+  background: rgba(2, 4, 9, 0.55);
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.35);
+  display: flex;
+  justify-content: center;
+  padding-top: 7px;
+}
+
+.header-intro-mouse-wheel {
+  width: 3px;
+  height: 7px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  box-shadow: 0 0 8px #60a5fa;
+  animation: mouseWheelBounce 1.6s ease-in-out infinite;
+}
+
+@keyframes mouseWheelBounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  60% { transform: translateY(9px); opacity: 0.25; }
+}
+
+.header-intro-mouse-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+  .header-intro-portrait-wrap {
+    margin-left: -46vw;
+    width: 92vw;
+    height: 78vh;
+  }
+}
