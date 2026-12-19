@@ -22,8 +22,9 @@
   --transition-bounce: all 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
   --section-spacing: 96px;
-  --section-padding-x: 32px;
-  --hero-padding-x: 32px;
+  /* FLUID SIDE PADDING: scales with screen width */
+  --section-padding-x: clamp(16px, 4vw, 112px);
+  --hero-padding-x: clamp(16px, 4vw, 112px);
 }
 
 * {
@@ -95,9 +96,11 @@ h4 {
   }
 }
 
+/* FULL WIDTH SECTIONS: width cap removed */
 section:not(.hero) {
-  max-width: 1380px;
-  margin: 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
   padding: var(--section-spacing) var(--section-padding-x);
   scroll-margin-top: 68px;
 }
@@ -436,12 +439,13 @@ section:not(.hero) {
   );
 }
 
+/* FULL WIDTH HERO: width cap removed */
 .hero-inner {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1380px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   display: flex;
   align-items: center;
   padding: 108px var(--hero-padding-x) 80px;
@@ -449,7 +453,7 @@ section:not(.hero) {
 
 .hero-corner-badge {
   position: absolute;
-  right: 12px;
+  right: var(--hero-padding-x);
   bottom: 12px;
   z-index: 4;
   display: flex;
@@ -1926,14 +1930,10 @@ section:not(.hero) {
 @media (min-width: 2200px) {
   :root {
     --section-spacing: 120px;
-    --section-padding-x: 64px;
-    --hero-padding-x: 64px;
+    /* side padding stays fluid (clamp in :root) */
   }
 
-  section:not(.hero),
-  .hero-inner {
-    max-width: 1920px;
-  }
+  /* max-width: 1920px cap removed so content uses full width */
 
   .navbar {
     height: 82px;
@@ -2009,7 +2009,7 @@ section:not(.hero) {
     width: 350px;
     min-height: 185px;
     padding: 24px 26px;
-    right: 32px;
+    right: var(--hero-padding-x);
     bottom: 28px;
   }
 
@@ -2177,14 +2177,10 @@ section:not(.hero) {
 @media (max-width: 1440px) and (min-width: 1025px) {
   :root {
     --section-spacing: 72px;
-    --section-padding-x: 32px;
-    --hero-padding-x: 32px;
+    /* side padding stays fluid (clamp in :root) */
   }
 
-  section:not(.hero),
-  .hero-inner {
-    max-width: 1320px;
-  }
+  /* max-width: 1320px cap removed so content uses full width */
 
   .hero-bg-video {
     object-position: 80% top;
@@ -2281,7 +2277,12 @@ section:not(.hero) {
   }
 
   .about-image {
-    min-height: 420px;
+    min-height: 520px;
+  }
+
+  .about-image img {
+    object-fit: contain;
+    object-position: center top;
   }
 
   .expertise-bento-grid {
@@ -2416,7 +2417,7 @@ section:not(.hero) {
   }
 
   .about-image {
-    min-height: 340px;
+    min-height: 480px;
   }
 
   .expertise-bento-grid {
@@ -2567,7 +2568,7 @@ section:not(.hero) {
   }
 
   .about-image {
-    min-height: 280px;
+    min-height: 400px;
   }
 
   .expertise-bento-card.has-sitting-mascot {
@@ -2888,7 +2889,7 @@ section:not(.hero) {
   }
 
   .about-image {
-    min-height: 240px;
+    min-height: 340px;
   }
 
   .expertise-bento-card.has-sitting-mascot {
