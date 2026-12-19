@@ -28,8 +28,8 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: min(74vh, 88vw, 660px);
-  height: min(74vh, 88vw, 660px);
+  width: min(74vh, 660px);
+  height: min(74vh, 660px);
   transform: translate(-50%, -50%);
   border-radius: 50%;
   border: 1.5px solid rgba(96, 165, 250, 0.16);
@@ -214,13 +214,163 @@
   opacity: 0.85;
 }
 
-@media (max-width: 600px) {
-  .header-intro-portrait-wrap {
-    width: 92vw;
-    height: 78vh;
+/* ================= RESPONSIVE BREAKPOINTS ================= */
+/* 4K (2560px+) */
+@media (min-width: 2200px) {
+  .header-intro-arc {
+    width: min(74vh, 980px);
+    height: min(74vh, 980px);
   }
+  .header-intro-portrait-wrap {
+    width: 1180px;
+    height: 94vh;
+  }
+  .header-intro-headline {
+    font-size: clamp(4.5rem, 6.2vw, 7.6rem);
+  }
+  .header-intro-role {
+    font-size: 1.15rem;
+    padding: 8px 22px;
+  }
+  .header-intro-mouse-icon {
+    width: 30px;
+    height: 46px;
+  }
+  .header-intro-mouse-label {
+    font-size: 13px;
+  }
+}
 
+/* Laptop L (1440px) */
+@media (max-width: 1440px) and (min-width: 1025px) {
+  .header-intro-portrait-wrap {
+    width: 760px;
+    height: 94vh;
+  }
+}
+
+/* Laptop (1024px) */
+@media (max-width: 1024px) {
+  .header-intro-arc {
+    width: min(76vw, 560px);
+    height: min(76vw, 560px);
+  }
+  .header-intro-portrait-wrap {
+    width: 680px;
+    height: 88vh;
+  }
+  .header-intro-overlay-text {
+    margin-top: 22vh;
+  }
+}
+
+/* Tablet (768px) */
+@media (max-width: 768px) {
+  .header-intro-arc {
+    width: min(86vw, 460px);
+    height: min(86vw, 460px);
+  }
+  .header-intro-portrait-wrap {
+    width: 96vw;
+    height: 82vh;
+  }
   .header-intro-overlay-text {
     margin-top: 20vh;
+    gap: 12px;
+  }
+  .header-intro-headline {
+    font-size: clamp(2.5rem, 9vw, 3.8rem);
+  }
+}
+
+/* Mobile L (425px) */
+@media (max-width: 425px) {
+  .header-intro {
+    align-items: flex-start;
+    padding-top: clamp(28px, 7vh, 72px);
+  }
+  .header-intro-arc {
+    top: 56%;
+    width: min(92vw, 400px);
+    height: min(92vw, 400px);
+  }
+  .header-intro-backdrop-word {
+    align-items: center;
+    padding-bottom: 16vh;
+  }
+  .header-intro-portrait-wrap {
+    width: 142vw;
+    max-width: none;
+    height: 72vh;
+    height: 72dvh;
+  }
+  .header-intro-overlay-text {
+    margin-top: 0;
+    gap: 10px;
+    padding: 0 16px;
+  }
+  .header-intro-headline {
+    font-size: 2.35rem;
+  }
+  .header-intro-role {
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    padding: 5px 12px;
+  }
+  .header-intro-mouse-btn {
+    bottom: clamp(18px, 3.5vh, 28px);
+  }
+}
+
+/* Mobile M (375px) */
+@media (max-width: 375px) {
+  .header-intro-arc {
+    top: 57%;
+    width: min(94vw, 360px);
+    height: min(94vw, 360px);
+  }
+  .header-intro-portrait-wrap {
+    width: 148vw;
+    max-width: none;
+    height: 70vh;
+    height: 70dvh;
+  }
+  .header-intro-headline {
+    font-size: 2.15rem;
+  }
+  .header-intro-role {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    padding: 5px 12px;
+  }
+}
+
+/* Mobile S (320px) */
+@media (max-width: 320px) {
+  .header-intro {
+    min-height: 480px;
+    padding-top: clamp(24px, 6vh, 56px);
+  }
+  .header-intro-arc {
+    top: 58%;
+    width: 96vw;
+    height: 96vw;
+  }
+  .header-intro-portrait-wrap {
+    width: 152vw;
+    max-width: none;
+    height: 68vh;
+    height: 68dvh;
+  }
+  .header-intro-headline {
+    font-size: 1.95rem;
+  }
+  .header-intro-role {
+    font-size: 0.56rem;
+    letter-spacing: 0.11em;
+    padding: 4px 10px;
+  }
+  .header-intro-mouse-btn {
+    bottom: 16px;
   }
 }
